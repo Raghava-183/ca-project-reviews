@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCA Project Reviews · Dept. of Computer Applications · VFSTR</title>
+<style>
+:root{
+  --navy:#1F3A8A; --navy-d:#16296a; --ink:#1b2333; --mute:#5b6478; --line:#dfe3ec; --bg:#f5f7fb; --card:#fff;
+  --review:#7c3aed; --review-bg:#f1eaff; --fa:#0e7490; --fa-bg:#e0f5f9; --exam:#b45309; --exam-bg:#fdf0dc;
+  --holiday:#be123c; --holiday-bg:#fde7ec; --event:#15803d; --event-bg:#e3f6e9; --start:#1F3A8A; --start-bg:#e6ecfb;
+  --done:#15803d; --pending:#8a94a8; --absent:#be123c; --redo:#b45309;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--navy)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.banner-wrap{background:#0f2466;color:#fff}
+.hdr-img{display:block;width:100%;height:auto;max-height:200px;object-fit:cover;object-position:center}
+.appbar{background:linear-gradient(90deg,#16296a,#1F3A8A 45%,#2b4fc0);border-top:3px solid #e11d2a}
+.appbar-in{max-width:1200px;margin:0 auto;padding:9px 20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.appbar-in b{font-size:18px;letter-spacing:.3px}
+.appbar-in span{font-size:13px;opacity:.85}
+.wrap{max-width:1200px;margin:0 auto;padding:16px 20px 40px}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.terms{display:flex;gap:6px;flex-wrap:wrap}
+.terms button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;color:var(--mute)}
+.terms button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.terms button small{opacity:.8;margin-left:4px}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;color:var(--ink)}
+.btn:hover{border-color:#b9c1d3}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.pri:hover{background:var(--navy-d)}
+.btn.warn{color:var(--holiday);border-color:#f1c0cb}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn.signin{padding:8px 16px;font-weight:600;border-radius:999px;box-shadow:0 2px 8px rgba(31,58,138,.25)}
+.err{background:#fff4f4;border:1px solid #f3c2c2;color:#8a1c1c;padding:10px 14px;border-radius:10px;margin-bottom:12px}
+.next{background:#fff;border:1px solid var(--line);border-left:5px solid var(--review);border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.next .big{font-size:22px;font-weight:700;color:var(--review);min-width:84px;text-align:center;line-height:1.1}
+.next .big small{display:block;font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
+.next .t{font-weight:600;font-size:15px}
+.next .s{color:var(--mute);font-size:13px}
+.views{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.views button{border:0;background:none;padding:9px 16px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:600}
+.views button.on{color:var(--navy);border-bottom-color:var(--navy)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;position:relative;transition:box-shadow .15s}
+.rcard:hover{box-shadow:0 4px 14px rgba(20,30,60,.08)}
+.rcard h3{margin:0 0 2px;font-size:17px;color:var(--review)}
+.rcard .dates{font-weight:600}
+.rcard .focus{color:var(--mute);font-size:13px;margin:8px 0 12px;min-height:38px}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:#eef1f6;color:var(--mute)}
+.chip.on{background:#ede4ff;color:var(--review)}
+.chip.up{background:#e6ecfb;color:var(--navy)}
+.chip.past{background:#e3f6e9;color:var(--done)}
+.bar{height:7px;background:#eef1f6;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--done)}
+.small{font-size:12.5px;color:var(--mute)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.panel h2{margin:0 0 4px;font-size:18px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute);background:#fafbfd;font-weight:600}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#f8faff}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600}
+.st i{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--pending)}
+.st.done i{background:var(--done)} .st.done{color:var(--done)}
+.st.absent i{background:var(--absent)} .st.absent{color:var(--absent)}
+.st.redo i{background:var(--redo)} .st.redo{color:var(--redo)}
+.st.pending{color:var(--pending)}
+.dots{display:flex;gap:4px}
+.dots span{width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#eef1f6;color:var(--pending)}
+.dots span.done{background:#dcf3e3;color:var(--done)}
+.dots span.absent{background:#fde7ec;color:var(--absent)}
+.dots span.redo{background:#fdf0dc;color:var(--redo)}
+.members{font-size:12.5px;color:var(--mute)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools input[type=search]{flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.tools select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.empty{text-align:center;color:var(--mute);padding:36px 10px;background:#fff;border:1px dashed var(--line);border-radius:12px}
+/* calendar */
+:root{--c-review:#7c3aed;--c-fa:#0891b2;--c-exam:#ea580c;--c-holiday:#e11d48;--c-event:#16a34a;--c-start:#2563eb}
+.cal{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:auto;box-shadow:0 2px 10px rgba(20,30,80,.06)}
+.cal table{min-width:900px;table-layout:fixed}
+.cal th{text-align:center;color:#fff;border:0;padding:10px 4px;font-size:12px;letter-spacing:.6px}
+.cal thead th{background:linear-gradient(180deg,#2b4fc0,#1F3A8A)}
+.cal thead th.sun{background:linear-gradient(180deg,#f43f5e,#be123c)}
+.cal thead th.sat{background:linear-gradient(180deg,#3b82f6,#1d4ed8)}
+.cal th:first-child{width:78px;background:linear-gradient(180deg,#0f2466,#16296a)}
+.cal td{height:84px;border:1px solid #e6e9f2;padding:5px 6px;font-size:12px;transition:transform .1s}
+.cal td.wk{font-weight:800;color:#fff;text-align:center;vertical-align:middle;font-size:12px;letter-spacing:.3px}
+.cal tr.m0 td.wk{background:linear-gradient(135deg,#6366f1,#4338ca)}
+.cal tr.m1 td.wk{background:linear-gradient(135deg,#0ea5e9,#0369a1)}
+.cal tr.m2 td.wk{background:linear-gradient(135deg,#14b8a6,#0f766e)}
+.cal tr.m3 td.wk{background:linear-gradient(135deg,#f59e0b,#b45309)}
+.cal tr.m4 td.wk{background:linear-gradient(135deg,#ec4899,#be185d)}
+.cal tr.m5 td.wk{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.cal tr.mstart td{border-top:3px solid #1F3A8A}
+.cal td.sun{background:#fff5f7}
+.cal td.out{background:repeating-linear-gradient(45deg,#f6f7fb,#f6f7fb 6px,#eef0f6 6px,#eef0f6 12px)}
+.cal td.t-Review{background:#f5efff}
+.cal td.t-FA{background:#e8f8fc}
+.cal td.t-Exam{background:#fff3e8}
+.cal td.t-Holiday{background:#ffecf0}
+.cal td.t-Event{background:#eafaf0}
+.cal td.t-Start{background:#eaf1ff}
+.cal td.today{outline:3px solid #f59e0b;outline-offset:-3px}
+.cal td.today .d::after{content:"TODAY";margin-left:6px;font-size:9.5px;font-weight:800;background:#f59e0b;color:#fff;padding:1px 5px;border-radius:4px}
+.cal .d{font-weight:700;color:#334155;font-size:11.5px}
+.cal .d .mo{font-weight:600;color:#94a3b8}
+.cal td.sun .d{color:#e11d48}
+.ev{display:block;border-radius:6px;padding:3px 6px;margin-top:4px;font-size:11.5px;font-weight:700;line-height:1.25;cursor:pointer;border:0;width:100%;text-align:left;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ev:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ev.Review{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.ev.FA{background:linear-gradient(135deg,#06b6d4,#0e7490)}
+.ev.Exam{background:linear-gradient(135deg,#fb923c,#c2410c)}
+.ev.Holiday{background:linear-gradient(135deg,#fb7185,#be123c)}
+.ev.Event{background:linear-gradient(135deg,#4ade80,#15803d)}
+.ev.Start{background:linear-gradient(135deg,#60a5fa,#1d4ed8)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0;font-size:12.5px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.legend span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 5px;font-weight:600}
+.changed{font-size:11.5px;color:var(--exam);font-weight:600}
+/* dialog */
+dialog{border:0;border-radius:14px;padding:0;max-width:640px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(10,20,50,.3)}
+dialog::backdrop{background:rgba(15,25,50,.45)}
+.dlg-h{padding:16px 20px 10px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:10px}
+.dlg-h h3{margin:0;font-size:17px;flex:1}
+.dlg-b{padding:16px 20px;max-height:68vh;overflow:auto}
+.dlg-f{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.x{border:0;background:none;font-size:22px;line-height:1;color:var(--mute)}
+label.f{display:block;margin-bottom:10px;font-size:12.5px;font-weight:600;color:var(--mute)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-weight:400;color:var(--ink);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mrow{display:grid;grid-template-columns:140px 1fr 30px;gap:6px;margin-bottom:6px}
+.mrow input{padding:7px 9px;border:1px solid var(--line);border-radius:7px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin-bottom:12px}
+.kv div:nth-child(odd){color:var(--mute);font-size:12.5px;padding-top:1px}
+.rv{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.rv .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rv .h b{min-width:72px}
+.rv .edit{display:grid;grid-template-columns:130px 1fr;gap:6px;margin-top:8px}
+.rv .edit select,.rv .edit input,.rv .edit textarea{padding:6px 8px;border:1px solid var(--line);border-radius:7px;width:100%}
+.rv .edit textarea{grid-column:1/-1;min-height:44px}
+.note{background:#fffbea;border:1px solid #f1e2a6;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1b2333;color:#fff;padding:9px 16px;border-radius:9px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+.editor-only{display:none}
+body.editor .editor-only{display:revert}
+.inline-st select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;font-size:12.5px}
+/* report */
+.rep h1{font-size:19px;margin:0}
+.rep .sum{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.rep .sum div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:130px}
+.rep .sum b{display:block;font-size:20px;color:var(--navy)}
+.rep table{background:#fff;font-size:12.5px}
+.rep .lnk{word-break:break-all}
+@media print{
+  body{background:#fff}
+  .appbar{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar,.views,.next,.tools,.no-print,.err{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .rep .sum div{border-color:#999}
+  th{background:#eee!important;color:#000}
+  a{color:#000}
+}
+@media (max-width:640px){
+  .row2{grid-template-columns:1fr}
+  .mrow{grid-template-columns:100px 1fr 30px}
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<header class="banner-wrap">
+  <img class="hdr-img" src="/header.jpg" alt="Vignan's Foundation for Science, Technology &amp; Research — Department of Computer Applications, School of Computing &amp; Informatics">
+  <div class="appbar"><div class="appbar-in"><b>Project Reviews</b><span>Schedule, review status and project files</span></div></div>
+</header>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="terms" id="terms"></div>
+    <div class="who" id="who"></div>
+  </div>
+  <div id="err"></div>
+  <div id="next"></div>
+  <div class="views" id="views"></div>
+  <div id="main"></div>
+</div>
+
+<dialog id="dlg"><div id="dlgIn"></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Published schedules =====
+   One entry per semester/batch. Dates come from the department's academic calendar workbook.
+   Changes made on the site by coordinators are stored in the database and layered on top,
+   so replacing an entry here later does not wipe them. */
+const TERMS = [{"id":"2026-27-sem2-mca2","label":"2026-27 Sem-II","sub":"MCA II Year","start":"2026-12-06","end":"2027-05-08","events":[{"id":"commencement-of-ii-semester","type":"Start","title":"Commencement of II Semester","dates":["2026-12-11"]},
+  {"id":"christmas-holiday","type":"Holiday","title":"Christmas Holiday","dates":["2026-12-25"]},
+  {"id":"review-1","type":"Review","title":"Review 1","dates":["2026-12-28","2026-12-29","2026-12-30","2026-12-31"],"focus":"Project progress and problem definition","review":1},
+  {"id":"new-year","type":"Holiday","title":"New Year","dates":["2027-01-01"]},
+  {"id":"additional-holiday-2027-01-13","type":"Holiday","title":"Additional Holiday","dates":["2027-01-13"]},
+  {"id":"bhogi","type":"Holiday","title":"Bhogi","dates":["2027-01-14"]},
+  {"id":"pongal","type":"Holiday","title":"Pongal","dates":["2027-01-15"]},
+  {"id":"kanuma","type":"Holiday","title":"Kanuma","dates":["2027-01-16"]},
+  {"id":"fa-2","type":"FA","title":"FA-2","dates":["2027-01-20","2027-01-23"]},
+  {"id":"review-2","type":"Review","title":"Review 2","dates":["2027-01-25","2027-01-26","2027-01-27","2027-01-28"],"focus":"System design and methodology","review":2},
+  {"id":"mahotsav","type":"Event","title":"Mahotsav","dates":["2027-02-11","2027-02-12","2027-02-13"]},
+  {"id":"review-3","type":"Review","title":"Review 3","dates":["2027-02-22","2027-02-23","2027-02-24","2027-02-25"],"focus":"Implementation progress and interim results","review":3},
+  {"id":"fa-3","type":"FA","title":"FA-3","dates":["2027-03-03","2027-03-04","2027-03-05"]},
+  {"id":"ramzan-holiday","type":"Holiday","title":"Ramzan Holiday","dates":["2027-03-10"]},
+  {"id":"holi-holiday","type":"Holiday","title":"Holi Holiday","dates":["2027-03-22"]},
+  {"id":"good-friday-holiday","type":"Holiday","title":"Good Friday Holiday","dates":["2027-03-26"]},
+  {"id":"review-4","type":"Review","title":"Review 4","dates":["2027-03-29","2027-03-30","2027-03-31","2027-04-01"],"focus":"Final review, demonstration and documentation","review":4},
+  {"id":"babu-jagjivan-ram-jayanti","type":"Holiday","title":"Babu Jagjivan Ram Jayanti","dates":["2027-04-05"]},
+  {"id":"additional-holiday-2027-04-06","type":"Holiday","title":"Additional Holiday","dates":["2027-04-06"]},
+  {"id":"ugadi-holiday","type":"Holiday","title":"Ugadi Holiday","dates":["2027-04-07"]},
+  {"id":"holiday","type":"Holiday","title":"Holiday","dates":["2027-04-08"]},
+  {"id":"fa-4","type":"FA","title":"FA-4","dates":["2027-04-09","2027-04-10","2027-04-12"]},
+  {"id":"preparation-summative-p-based","type":"Exam","title":"Preparation & Summative (P-Based)","dates":["2027-04-13","2027-04-16","2027-04-17","2027-04-18","2027-04-19","2027-04-20","2027-04-21"]},
+  {"id":"ambedkar-jayanti-holiday","type":"Holiday","title":"Ambedkar Jayanti Holiday","dates":["2027-04-14"]},
+  {"id":"sri-rama-navami-holiday","type":"Holiday","title":"Sri Rama Navami Holiday","dates":["2027-04-15"]},
+  {"id":"summative-assessment-l-based","type":"Exam","title":"Summative Assessment (L-Based)","dates":["2027-04-22","2027-04-23","2027-04-24","2027-04-26","2027-04-27","2027-04-28","2027-04-29","2027-04-30","2027-05-01","2027-05-03","2027-05-04","2027-05-05"]}]}];
+
+const API = "/api";
+const TYPES = ["Review","FA","Exam","Holiday","Event","Start"];
+const TYPE_NAMES = {Review:"Project review",FA:"Formative assessment",Exam:"Examination",Holiday:"Holiday",Event:"Event",Start:"Semester start"};
+const STATUS = {pending:"Not yet reviewed",done:"Reviewed",absent:"Absent",redo:"Re-review needed"};
+
+const S = {
+  term: null, view: "reviews", data: null, error: "",
+  user: sessionStorage.getItem("pr_user") || "", login: sessionStorage.getItem("pr_login") || "", code: sessionStorage.getItem("pr_code") || "",
+  search: "", guide: "", domain: "", openReview: null,
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = (u) => /^https?:\/\//i.test(u || "") ? u : "";
+const pd = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const todayIso = () => iso(new Date());
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fmt = (s, year = true) => { const d = pd(s); return `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}${year ? " " + d.getFullYear() : ""}`; };
+function fmtRange(dates) {
+  if (!dates.length) return "";
+  const a = pd(dates[0]), b = pd(dates[dates.length - 1]);
+  if (dates.length === 1) return fmt(dates[0]);
+  const sameM = a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
+  return `${DOW[a.getDay()]} ${a.getDate()}${sameM ? "" : " " + MON[a.getMonth()]} – ${DOW[b.getDay()]} ${b.getDate()} ${MON[b.getMonth()]} ${b.getFullYear()}`;
+}
+const daysBetween = (a, b) => Math.round((pd(b) - pd(a)) / 86400000);
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600); }
+const editor = () => !!(S.user && S.code);
+
+async function api(path, opts = {}) {
+  const headers = {"Content-Type": "application/json"};
+  if (S.code) { headers["x-edit-code"] = S.code; headers["x-edit-user"] = S.login; }
+  const r = await fetch(API + path, {...opts, headers});
+  let j = {};
+  try { j = await r.json(); } catch { j = {error: "The server did not answer properly (" + r.status + ")."}; }
+  if (!r.ok) throw new Error(j.error || "Request failed (" + r.status + ")");
+  return j;
+}
+async function save(action, payload) {
+  return api("/save", {method: "POST", body: JSON.stringify({action, term: S.term.id, by: S.user, ...payload})});
+}
+
+/* ---------- data ---------- */
+function events() {
+  const t = S.term, edits = {};
+  (S.data?.edits || []).forEach((e) => edits[e.event_id] = e);
+  const out = [];
+  for (const base of t.events) {
+    const e = edits[base.id];
+    if (e && e.cancelled) { out.push({...base, cancelled: true}); continue; }
+    if (e) out.push({...base, title: e.title || base.title, type: e.type || base.type, dates: e.dates?.length ? e.dates : base.dates, changed: e});
+    else out.push({...base});
+  }
+  for (const e of Object.values(edits)) {
+    if (!e.custom || e.cancelled) continue;
+    const m = /review\s*(\d+)/i.exec(e.title);
+    out.push({id: e.event_id, title: e.title, type: e.type, dates: e.dates, custom: true, changed: e, review: e.type === "Review" && m ? Number(m[1]) : undefined});
+  }
+  out.forEach((e) => e.dates = [...e.dates].sort());
+  return out.sort((a, b) => (a.dates[0] || "").localeCompare(b.dates[0] || ""));
+}
+const live = () => events().filter((e) => !e.cancelled);
+const reviewsList = () => live().filter((e) => e.type === "Review" && e.review).sort((a, b) => a.review - b.review);
+const projects = () => S.data?.projects || [];
+function rstat(pid, n) { return (S.data?.reviews || []).find((r) => r.project_id === pid && r.review === n) || {status: "pending", link: "", remarks: ""}; }
+function phase(ev) {
+  const t = todayIso(), a = ev.dates[0], b = ev.dates[ev.dates.length - 1];
+  if (t < a) return {k: "up", txt: `In ${daysBetween(t, a)} day${daysBetween(t, a) === 1 ? "" : "s"}`};
+  if (t > b) return {k: "past", txt: "Completed"};
+  const i = ev.dates.indexOf(t);
+  return {k: "on", txt: i >= 0 ? `On now · day ${i + 1} of ${ev.dates.length}` : "On now"};
+}
+
+async function load() {
+  S.error = "";
+  try { S.data = await api("/records?term=" + encodeURIComponent(S.term.id)); }
+  catch (e) { S.data = {projects: [], reviews: [], edits: []}; S.error = e.message; }
+  render();
+}
+
+/* ---------- render ---------- */
+function render() {
+  document.body.classList.toggle("editor", editor());
+  $("#terms").innerHTML = TERMS.map((t) => `<button class="${t === S.term ? "on" : ""}" data-term="${esc(t.id)}">${esc(t.label)}<small>${esc(t.sub)}</small></button>`).join("");
+  $("#who").innerHTML = editor()
+    ? `Signed in as <b>${esc(S.user)}</b> <button class="btn sm" data-act="signout">Sign out</button>`
+    : `<button class="btn pri signin" data-act="signin">🔒 Sign in to edit</button>`;
+  $("#err").innerHTML = S.error ? `<div class="err"><b>Could not reach the database.</b> The schedule below still works, but projects and review status cannot load. <span class="small">(${esc(S.error)})</span></div>` : "";
+  renderNext();
+  const V = [["reviews", "Reviews"], ["calendar", "Calendar"], ["projects", `Projects (${projects().length})`], ["report", "Report"]];
+  $("#views").innerHTML = V.map(([k, l]) => `<button class="${S.view === k ? "on" : ""}" data-view="${k}">${l}</button>`).join("");
+  const m = $("#main");
+  if (S.view === "reviews") m.innerHTML = viewReviews();
+  if (S.view === "calendar") m.innerHTML = viewCalendar();
+  if (S.view === "projects") m.innerHTML = viewProjects();
+  if (S.view === "report") m.innerHTML = viewReport();
+}
+
+function renderNext() {
+  const t = todayIso();
+  const list = live().filter((e) => ["Review", "FA", "Exam"].includes(e.type) && e.dates[e.dates.length - 1] >= t);
+  const ev = list[0];
+  if (!ev) { $("#next").innerHTML = ""; return; }
+  const p = phase(ev);
+  const big = p.k === "on" ? `NOW<small>on</small>` : `${daysBetween(t, ev.dates[0])}<small>days to go</small>`;
+  const nextRev = list.find((e) => e.type === "Review");
+  const extra = nextRev && nextRev !== ev ? ` · Next review: <b>${esc(nextRev.title)}</b>, ${fmtRange(nextRev.dates)}` : "";
+  $("#next").innerHTML = `<div class="next" style="border-left-color:var(--${ev.type.toLowerCase()})"><div class="big" style="color:var(--${ev.type.toLowerCase()})">${big}</div>
+    <div><div class="t">${p.k === "on" ? "Happening now" : "Coming up"}: ${esc(ev.title)}</div>
+    <div class="s">${fmtRange(ev.dates)}${ev.focus ? " · " + esc(ev.focus) : ""}${extra}</div></div></div>`;
+}
+
+function viewReviews() {
+  const revs = reviewsList(), ps = projects();
+  if (!revs.length) return `<div class="empty">No project reviews are scheduled for this semester yet.</div>`;
+  let h = `<div class="grid4">` + revs.map((r) => {
+    const p = phase(r), done = ps.filter((x) => rstat(x.id, r.review).status === "done").length;
+    const pct = ps.length ? Math.round(done * 100 / ps.length) : 0;
+    return `<div class="rcard" data-review="${r.review}">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h3>${esc(r.title)}</h3><span class="chip ${p.k}">${p.txt}</span></div>
+      <div class="dates">${fmtRange(r.dates)}</div>
+      <div class="small">${r.dates.length} day${r.dates.length > 1 ? "s" : ""}${r.changed ? ` · <span class="changed">dates changed</span>` : ""}</div>
+      <div class="focus">${esc(r.focus || "")}</div>
+      <div class="small">${ps.length ? `${done} of ${ps.length} teams reviewed` : "No teams added yet"}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+    </div>`;
+  }).join("") + `</div>`;
+  if (S.openReview) h += reviewPanel(revs.find((r) => r.review === S.openReview));
+  else h += `<p class="small" style="margin-top:14px">Click a review to see every team's status${editor() ? " and mark them reviewed" : ""}.</p>`;
+  return h;
+}
+
+function reviewPanel(r) {
+  if (!r) return "";
+  const ps = filtered();
+  const ed = editor();
+  let rows = ps.map((p) => {
+    const s = rstat(p.id, r.review);
+    const st = ed
+      ? `<span class="inline-st"><select data-quick="${p.id}:${r.review}">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}" ${s.status === k ? "selected" : ""}>${l}</option>`).join("")}</select></span>`
+      : `<span class="st ${s.status}"><i></i>${STATUS[s.status]}</span>`;
+    return `<tr><td><b>${esc(p.team_no)}</b></td><td class="click" data-project="${p.id}" style="cursor:pointer"><b>${esc(p.title)}</b><div class="members">${esc(p.members.map((m) => m.name).join(", "))}</div></td>
+      <td class="hide-sm">${esc(p.guide)}</td><td>${st}</td>
+      <td>${safeUrl(s.link) ? `<a href="${esc(s.link)}" target="_blank" rel="noopener">Open</a>` : `<span class="small">—</span>`}${ed && s.remarks ? `<div class="small">“${esc(s.remarks)}”</div>` : ""}</td>
+      ${ed ? `<td><button class="btn sm" data-rev-edit="${p.id}:${r.review}">Details</button></td>` : ""}</tr>`;
+  }).join("");
+  if (!projects().length) rows = `<tr><td colspan="6" class="small" style="padding:20px;text-align:center">No teams have been added yet.${ed ? " Add them from the Projects tab." : ""}</td></tr>`;
+  return `<div class="panel">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="flex:1">${esc(r.title)} · ${fmtRange(r.dates)}</h2>
+    <button class="btn sm editor-only" data-event="${esc(r.id)}">Change dates</button><button class="btn sm" data-review-close>Close</button></div>
+    <div class="small" style="margin-bottom:10px">${esc(r.focus || "")}</div>
+    ${toolsBar(false)}
+    <div style="overflow:auto"><table><thead><tr><th>Team</th><th>Project</th><th class="hide-sm">Guide</th><th>Status</th><th>Review file</th>${ed ? "<th></th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+function viewCalendar() {
+  const t = S.term, evs = live(), byDate = {};
+  evs.forEach((e) => e.dates.forEach((d) => (byDate[d] = byDate[d] || []).push(e)));
+  const start = pd(t.start), end = pd(t.end), today = todayIso();
+  const weeks = Math.ceil((daysBetween(t.start, t.end) + 1) / 7);
+  let rows = "";
+  for (let w = 0; w < weeks; w++) {
+    const wkStart = addDays(start, w * 7), mIdx = (wkStart.getMonth() - start.getMonth() + 12) % 6;
+    const newMonth = w > 0 && [...Array(7)].some((_, i) => addDays(wkStart, i).getDate() === 1);
+    rows += `<tr class="m${mIdx}${newMonth ? " mstart" : ""}"><td class="wk">Week<br>${w + 1}</td>`;
+    for (let d = 0; d < 7; d++) {
+      const day = addDays(start, w * 7 + d), k = iso(day);
+      const out = day > end;
+      const evH = (byDate[k] || []).map((e) => `<button class="ev ${esc(e.type)}" data-event="${esc(e.id)}">${esc(e.title)}${e.type === "Review" ? ` · D${e.dates.indexOf(k) + 1}` : ""}</button>`).join("");
+      const first = !out && (byDate[k] || [])[0];
+      rows += `<td class="${out ? "out" : ""} ${d === 0 ? "sun" : ""} ${first ? "t-" + esc(first.type) : ""} ${k === today ? "today" : ""}"><div class="d">${day.getDate()} <span class="mo">${MON[day.getMonth()]}</span></div>${out ? "" : evH}</td>`;
+    }
+    rows += `</tr>`;
+  }
+  const cancelled = events().filter((e) => e.cancelled);
+  return `<div class="tools"><div class="legend" style="margin:0;flex:1">${TYPES.map((x) => `<span><i class="ev ${x}" style="margin:0;padding:0;width:14px;box-shadow:none"></i>${TYPE_NAMES[x]}</span>`).join("")}</div>
+    <button class="btn sm editor-only" data-act="add-event">+ Add to calendar</button></div>
+    <div class="small" style="margin-bottom:8px">Semester: ${fmt(t.start)} to ${fmt(t.end)} · ${t.sub}</div>
+    <div class="cal"><table><thead><tr><th>Week</th>${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"].map((d, i) => `<th class="${i === 0 ? "sun" : i === 6 ? "sat" : ""}">${d.toUpperCase()}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${editor() && cancelled.length ? `<div class="panel"><b>Removed from the calendar</b><div class="small" style="margin-bottom:8px">These were on the published calendar. Restore brings back the original dates.</div>${cancelled.map((e) => `<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span class="ev ${esc(e.type)}" style="width:auto;display:inline-block;margin:0">${esc(e.title)}</span><span class="small">${fmtRange(e.dates)}</span><button class="btn sm" data-restore="${esc(e.id)}">Restore</button></div>`).join("")}</div>` : ""}`;
+}
+
+function guidesDomains() {
+  const g = new Set(), d = new Set();
+  projects().forEach((p) => { if (p.guide) g.add(p.guide); if (p.domain) d.add(p.domain); });
+  return [[...g].sort(), [...d].sort()];
+}
+function toolsBar(withButtons = true) {
+  const [g, d] = guidesDomains();
+  return `<div class="tools"><input type="search" id="q" placeholder="Search team, title, student name or reg. no." value="${esc(S.search)}">
+    ${g.length ? `<select id="fg"><option value="">All guides</option>${g.map((x) => `<option ${x === S.guide ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>` : ""}
+    ${d.length ? `<select id="fd"><option value="">All domains</option>${d.map((x) => `<option ${x === S.domain ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>` : ""}
+    ${withButtons ? `<button class="btn sm pri editor-only" data-act="add-project">+ Add project</button><button class="btn sm editor-only" data-act="import">Import from Excel</button>` : ""}</div>`;
+}
+function filtered() {
+  const q = S.search.toLowerCase().trim();
+  return projects().filter((p) => {
+    if (S.guide && p.guide !== S.guide) return false;
+    if (S.domain && p.domain !== S.domain) return false;
+    if (!q) return true;
+    const hay = [p.team_no, p.title, p.domain, p.guide, ...p.members.flatMap((m) => [m.reg, m.name])].join(" ").toLowerCase();
+    return hay.includes(q);
+  }).sort((a, b) => String(a.team_no).localeCompare(String(b.team_no), undefined, {numeric: true}));
+}
+
+function viewProjects() {
+  const revs = reviewsList(), ps = filtered();
+  if (!projects().length) return toolsBar() + `<div class="empty"><b>No projects added yet.</b><br>${editor() ? "Use <b>Add project</b> for one team, or <b>Import from Excel</b> to paste the whole batch." : "Coordinators will add the teams and their projects here."}</div>`;
+  const rows = ps.map((p) => `<tr class="click" data-project="${p.id}">
+    <td><b>${esc(p.team_no)}</b></td>
+    <td><b>${esc(p.title)}</b>${p.domain ? `<div class="small">${esc(p.domain)}</div>` : ""}</td>
+    <td class="members hide-sm">${p.members.map((m) => `${esc(m.name)}${m.reg ? ` <span style="opacity:.7">(${esc(m.reg)})</span>` : ""}`).join("<br>")}</td>
+    <td class="hide-sm">${esc(p.guide)}</td>
+    <td><div class="dots">${revs.map((r) => { const s = rstat(p.id, r.review).status; return `<span class="${s}" title="${esc(r.title)}: ${STATUS[s]}">${r.review}</span>`; }).join("")}</div></td>
+    <td>${safeUrl(p.final_link) ? `<a href="${esc(p.final_link)}" target="_blank" rel="noopener" data-stop>Project files</a>` : `<span class="small">Not yet</span>`}</td></tr>`).join("");
+  return toolsBar() + `<div class="small" style="margin-bottom:8px">Showing ${ps.length} of ${projects().length} projects. Squares show each review: <span class="st done"><i></i>reviewed</span> &nbsp;<span class="st absent"><i></i>absent</span> &nbsp;<span class="st redo"><i></i>re-review</span> &nbsp;<span class="st pending"><i></i>not yet</span></div>
+    <div style="overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px"><table><thead><tr><th>Team</th><th>Project</th><th class="hide-sm">Students</th><th class="hide-sm">Guide</th><th>Reviews</th><th>Files</th></tr></thead><tbody>${rows || `<tr><td colspan="6" class="small" style="text-align:center;padding:20px">No project matches that search.</td></tr>`}</tbody></table></div>`;
+}
+
+function viewReport() {
+  const t = S.term, revs = reviewsList(), ps = filtered();
+  const total = projects().length, withFiles = projects().filter((p) => safeUrl(p.final_link)).length;
+  const sum = revs.map((r) => `<div>${esc(r.title)}<b>${projects().filter((p) => rstat(p.id, r.review).status === "done").length} / ${total}</b><span class="small">${fmtRange(r.dates)}</span></div>`).join("");
+  const rows = ps.map((p) => `<tr><td>${esc(p.team_no)}</td><td><b>${esc(p.title)}</b>${p.domain ? `<br><span class="small">${esc(p.domain)}</span>` : ""}</td>
+    <td>${p.members.map((m) => `${esc(m.reg)} ${esc(m.name)}`).join("<br>")}</td><td>${esc(p.guide)}</td>
+    ${revs.map((r) => { const s = rstat(p.id, r.review); return `<td><span class="st ${s.status}"><i></i>${STATUS[s.status]}</span></td>`; }).join("")}
+    <td class="lnk">${safeUrl(p.final_link) ? `<a href="${esc(p.final_link)}" target="_blank" rel="noopener">${esc(p.final_link)}</a>` : "—"}</td></tr>`).join("");
+  return `<div class="rep">
+    <div class="tools no-print">${toolsBar(false).replace('<div class="tools">', "").replace(/<\/div>$/, "")}<button class="btn sm pri" onclick="window.print()">Print / Save as PDF</button></div>
+    <h1>Project Review Report — ${esc(t.sub)}, ${esc(t.label)}</h1>
+    <div class="small">Department of Computer Applications · Generated ${fmt(todayIso())}${S.guide ? " · Guide: " + esc(S.guide) : ""}${S.domain ? " · Domain: " + esc(S.domain) : ""}</div>
+    <div class="sum"><div>Teams<b>${total}</b></div>${sum}<div>Project files<b>${withFiles} / ${total}</b></div></div>
+    <div style="overflow:auto"><table><thead><tr><th>Team</th><th>Project</th><th>Students</th><th>Guide</th>${revs.map((r) => `<th>${esc(r.title)}</th>`).join("")}<th>Project files</th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="${5 + revs.length}" class="small" style="text-align:center;padding:20px">No projects to report.</td></tr>`}</tbody></table></div></div>`;
+}
+
+/* ---------- dialogs ---------- */
+function openDlg(html) { $("#dlgIn").innerHTML = html; const d = $("#dlg"); if (!d.open) d.showModal(); }
+function closeDlg() { $("#dlg").close(); }
+const dlgHead = (t, sub = "") => `<div class="dlg-h"><h3>${t}${sub ? `<div class="small" style="font-weight:400">${sub}</div>` : ""}</h3><button class="x" data-close>&times;</button></div>`;
+
+function signInDlg() {
+  openDlg(dlgHead("Sign in to edit") + `<form id="fSign"><div class="dlg-b">
+    <p class="small" style="margin-top:0">Students and visitors can see everything without signing in. Coordinators sign in to add projects, record reviews and change review dates.</p>
+    <div class="row2"><label class="f">Login ID<input name="user" required autocomplete="username" inputmode="numeric" value="${esc(sessionStorage.getItem("pr_lastlogin") || "")}"></label>
+    <label class="f">Password<input name="code" type="password" required autocomplete="current-password"></label></div>
+    <label class="f">Your name <span style="font-weight:400">(recorded against your changes)</span><input name="name" required autocomplete="name" value="${esc(sessionStorage.getItem("pr_last") || "")}"></label>
+    <div id="sErr" class="small" style="color:var(--holiday)"></div></div>
+    <div class="dlg-f"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Sign in</button></div></form>`);
+  $("#fSign").onsubmit = async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target), name = f.get("name").trim(), user = f.get("user").trim(), code = f.get("code");
+    try {
+      await fetch(API + "/login", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name, user, code})})
+        .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Sign in failed."); });
+      S.user = name; S.login = user; S.code = code;
+      sessionStorage.setItem("pr_user", name); sessionStorage.setItem("pr_login", user); sessionStorage.setItem("pr_code", code);
+      sessionStorage.setItem("pr_last", name); sessionStorage.setItem("pr_lastlogin", user);
+      closeDlg(); toast("Signed in as " + name); load();
+    } catch (er) { $("#sErr").textContent = er.message; }
+  };
+}
+
+function memberRows(list) {
+  const l = list.length ? list : [{reg: "", name: ""}, {reg: "", name: ""}];
+  return l.map((m) => `<div class="mrow"><input placeholder="Reg. no." value="${esc(m.reg)}" data-m="reg"><input placeholder="Student name" value="${esc(m.name)}" data-m="name"><button type="button" class="btn sm" data-mdel>&times;</button></div>`).join("");
+}
+function projectForm(p) {
+  p = p || {team_no: "", title: "", domain: "", guide: "", members: [], final_link: "", notes: ""};
+  const [g, d] = guidesDomains();
+  openDlg(dlgHead(p.id ? "Edit project" : "Add project") + `<form id="fProj"><div class="dlg-b">
+    <div class="row2"><label class="f">Team no.<input name="team_no" value="${esc(p.team_no)}" placeholder="e.g. T01"></label>
+    <label class="f">Domain<input name="domain" list="dl-d" value="${esc(p.domain)}" placeholder="e.g. Machine Learning"></label></div>
+    <label class="f">Project title<input name="title" value="${esc(p.title)}" required></label>
+    <label class="f">Guide<input name="guide" list="dl-g" value="${esc(p.guide)}" placeholder="Faculty name"></label>
+    <div class="f" style="font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:4px">Students</div>
+    <div id="mlist">${memberRows(p.members)}</div>
+    <button type="button" class="btn sm" data-madd style="margin-bottom:12px">+ Add student</button>
+    <label class="f">Project files — Google Drive link (add when the project is complete)<input name="final_link" value="${esc(p.final_link)}" placeholder="https://drive.google.com/..."></label>
+    <label class="f">Coordinator notes (not shown to students)<textarea name="notes" rows="2">${esc(p.notes)}</textarea></label>
+    <datalist id="dl-g">${g.map((x) => `<option>${esc(x)}</option>`).join("")}</datalist><datalist id="dl-d">${d.map((x) => `<option>${esc(x)}</option>`).join("")}</datalist>
+    <div id="pErr" class="small" style="color:var(--holiday)"></div></div>
+    <div class="dlg-f">${p.id ? `<button type="button" class="btn warn" data-pdel="${p.id}" style="margin-right:auto">Delete project</button>` : ""}<button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>`);
+  $("#fProj").onsubmit = async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const members = [...document.querySelectorAll("#mlist .mrow")].map((r) => ({reg: $('[data-m=reg]', r).value, name: $('[data-m=name]', r).value})).filter((m) => m.reg.trim() || m.name.trim());
+    const project = {id: p.id, team_no: f.get("team_no"), title: f.get("title"), domain: f.get("domain"), guide: f.get("guide"), members, final_link: f.get("final_link").trim(), notes: f.get("notes")};
+    try { await save("project.save", {project}); closeDlg(); toast("Project saved"); load(); }
+    catch (er) { $("#pErr").textContent = er.message; }
+  };
+}
+
+function projectDlg(id) {
+  const p = projects().find((x) => x.id === id); if (!p) return;
+  const ed = editor();
+  const revs = reviewsList().map((r) => {
+    const s = rstat(p.id, r.review);
+    return `<div class="rv"><div class="h"><b>${esc(r.title)}</b><span class="small">${fmtRange(r.dates)}</span><span style="margin-left:auto" class="st ${s.status}"><i></i>${STATUS[s.status]}</span></div>
+      ${!ed && safeUrl(s.link) ? `<div style="margin-top:4px"><a href="${esc(s.link)}" target="_blank" rel="noopener">Review file</a></div>` : ""}
+      ${ed ? `<div class="edit" data-rv="${r.review}"><select data-k="status">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}" ${s.status === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <input data-k="link" placeholder="Review PPT / file link (optional)" value="${esc(s.link)}">
+        <textarea data-k="remarks" placeholder="Remarks — coordinators only">${esc(s.remarks)}</textarea>
+        <div style="grid-column:1/-1;display:flex;gap:8px;align-items:center"><button type="button" class="btn sm pri" data-rvsave="${p.id}:${r.review}">Save ${esc(r.title)}</button><span class="small" data-rvmsg>${s.updated_by ? `Last updated by ${esc(s.updated_by)}` : ""}</span></div></div>` : ""}</div>`;
+  }).join("");
+  openDlg(dlgHead(esc(p.title), `${esc(p.team_no)}${p.domain ? " · " + esc(p.domain) : ""}`) + `<div class="dlg-b">
+    <div class="kv"><div>Guide</div><div>${esc(p.guide) || "—"}</div>
+    <div>Students</div><div>${p.members.map((m) => `${esc(m.name)}${m.reg ? ` <span class="small">${esc(m.reg)}</span>` : ""}`).join("<br>") || "—"}</div>
+    <div>Project files</div><div>${safeUrl(p.final_link) ? `<a href="${esc(p.final_link)}" target="_blank" rel="noopener">Open Google Drive folder</a>` : `<span class="small">Will be added once the project is complete.</span>`}</div>
+    ${ed && p.notes ? `<div>Notes</div><div>${esc(p.notes)}</div>` : ""}</div>
+    ${revs || `<div class="small">No reviews scheduled.</div>`}
+    ${p.updated_by ? `<div class="small">Project details last changed by ${esc(p.updated_by)}</div>` : ""}</div>
+    <div class="dlg-f">${ed ? `<button class="btn" data-pedit="${p.id}">Edit project</button>` : ""}<button class="btn pri" data-close>Close</button></div>`);
+}
+
+async function saveReview(pid, n, vals, msgEl) {
+  try {
+    const cur = rstat(pid, n);
+    await save("review.set", {project_id: pid, review: n, status: vals.status ?? cur.status, link: (vals.link ?? cur.link).trim(), remarks: vals.remarks ?? cur.remarks});
+    const list = S.data.reviews, i = list.findIndex((r) => r.project_id === pid && r.review === n);
+    const row = {project_id: pid, review: n, status: vals.status ?? cur.status, link: (vals.link ?? cur.link).trim(), remarks: vals.remarks ?? cur.remarks, updated_by: S.user};
+    if (i >= 0) list[i] = row; else list.push(row);
+    if (msgEl) msgEl.textContent = "Saved ✓";
+    toast("Saved");
+    return true;
+  } catch (er) { toast(er.message); if (msgEl) msgEl.textContent = er.message; return false; }
+}
+
+function eventDlg(id) {
+  const ev = events().find((e) => e.id === id); if (!ev) return;
+  const p = phase(ev);
+  openDlg(dlgHead(esc(ev.title), TYPE_NAMES[ev.type] || ev.type) + `<div class="dlg-b">
+    ${ev.changed ? `<div class="note">Changed after the calendar was published${ev.changed.updated_by ? " by " + esc(ev.changed.updated_by) : ""}.</div>` : ""}
+    <div class="kv"><div>When</div><div>${fmtRange(ev.dates)} <span class="chip ${p.k}">${p.txt}</span></div>
+    <div>Days</div><div>${ev.dates.map((d) => fmt(d, false)).join(", ")}</div>
+    ${ev.focus ? `<div>Focus</div><div>${esc(ev.focus)}</div>` : ""}</div>
+    ${ev.type === "Review" && ev.review ? `<button class="btn sm" data-goreview="${ev.review}">See team status for ${esc(ev.title)}</button>` : ""}</div>
+    <div class="dlg-f">${editor() ? `<button class="btn warn" data-cancel-ev="${esc(ev.id)}" style="margin-right:auto">Remove from calendar</button><button class="btn" data-edit-ev="${esc(ev.id)}">Change dates / details</button>` : ""}<button class="btn pri" data-close>Close</button></div>`);
+}
+
+function eventForm(ev) {
+  const isNew = !ev;
+  ev = ev || {title: "", type: "Review", dates: [todayIso()]};
+  const holidays = new Set(live().filter((e) => e.type === "Holiday" && e.id !== ev.id).flatMap((e) => e.dates));
+  openDlg(dlgHead(isNew ? "Add to calendar" : "Change " + esc(ev.title)) + `<form id="fEv"><div class="dlg-b">
+    <label class="f">Title<input name="title" value="${esc(ev.title)}" required placeholder="e.g. Review 5 or Project Expo"></label>
+    <label class="f">Type<select name="type">${TYPES.map((t) => `<option value="${t}" ${t === ev.type ? "selected" : ""}>${TYPE_NAMES[t]}</option>`).join("")}</select></label>
+    <div class="row2"><label class="f">From<input type="date" name="from" value="${ev.dates[0]}" required></label><label class="f">To<input type="date" name="to" value="${ev.dates[ev.dates.length - 1]}" required></label></div>
+    <label class="small" style="display:block;margin-bottom:4px"><input type="checkbox" name="nosun" checked> Leave out Sundays</label>
+    <label class="small" style="display:block;margin-bottom:10px"><input type="checkbox" name="nohol" checked> Leave out holidays already on the calendar</label>
+    <div class="small" id="evPrev"></div>
+    ${!isNew && ev.type === "Review" ? `<div class="note" style="margin-top:10px">Team review status is kept — it belongs to the review, not to its dates.</div>` : ""}
+    <div id="eErr" class="small" style="color:var(--holiday)"></div></div>
+    <div class="dlg-f"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>`);
+  const f = $("#fEv");
+  const compute = () => {
+    const a = f.from.value, b = f.to.value; if (!a || !b || b < a) return [];
+    const out = []; for (let d = pd(a); iso(d) <= b; d = addDays(d, 1)) {
+      if (f.nosun.checked && d.getDay() === 0) continue;
+      if (f.nohol.checked && f.type.value !== "Holiday" && holidays.has(iso(d))) continue;
+      out.push(iso(d));
+    }
+    return out;
+  };
+  const prev = () => { const ds = compute(); $("#evPrev").textContent = ds.length ? `${ds.length} day${ds.length > 1 ? "s" : ""}: ${ds.map((d) => fmt(d, false)).join(", ")}` : "Pick a valid date range."; };
+  f.oninput = prev; prev();
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const dates = compute();
+    try {
+      await save("event.save", {event_id: isNew ? "" : ev.id, title: f.title.value, type: f.type.value, dates, custom: isNew});
+      closeDlg(); toast("Calendar updated"); load();
+    } catch (er) { $("#eErr").textContent = er.message; }
+  };
+}
+
+/* ---- Import from Excel (paste) ---- */
+function importDlg() {
+  openDlg(dlgHead("Import projects from Excel") + `<div class="dlg-b">
+    <p class="small" style="margin-top:0">In Excel, select the rows (with or without the heading row) and copy, then paste below. Columns in this order:</p>
+    <div class="note"><b>Team no. · Project title · Domain · Guide · Reg. no. · Student name</b><br>
+    Put one student per row and repeat the team no. on each row — rows with the same team no. become one project. Domain can be left empty.</div>
+    <button class="btn sm" data-act="template" style="margin-bottom:10px">Download blank template (.csv)</button>
+    <textarea id="imp" rows="9" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font:12.5px ui-monospace,Consolas,monospace" placeholder="T01&#9;Smart Attendance using Face Recognition&#9;Machine Learning&#9;Dr. A. Kumar&#9;241FA00001&#9;Student One"></textarea>
+    <div id="impPrev" class="small" style="margin-top:8px"></div><div id="iErr" class="small" style="color:var(--holiday)"></div></div>
+    <div class="dlg-f"><button class="btn" data-close>Cancel</button><button class="btn pri" id="impGo" disabled>Import</button></div>`);
+  const ta = $("#imp");
+  let parsed = [];
+  ta.oninput = () => {
+    parsed = parseImport(ta.value);
+    const students = parsed.reduce((n, p) => n + p.members.length, 0);
+    $("#impPrev").innerHTML = parsed.length ? `Ready: <b>${parsed.length}</b> project${parsed.length > 1 ? "s" : ""}, <b>${students}</b> students.<br>` + parsed.slice(0, 4).map((p) => `${esc(p.team_no)} — ${esc(p.title)} (${p.members.length})`).join("<br>") + (parsed.length > 4 ? "<br>…" : "") : "";
+    $("#impGo").disabled = !parsed.length;
+  };
+  $("#impGo").onclick = async () => {
+    const existing = new Set(projects().map((p) => p.team_no.toLowerCase()).filter(Boolean));
+    const dup = parsed.filter((p) => p.team_no && existing.has(p.team_no.toLowerCase()));
+    if (dup.length && !confirm(`${dup.length} team no(s). already exist (${dup.slice(0, 5).map((p) => p.team_no).join(", ")}). Import anyway? They will be added again, not merged.`)) return;
+    $("#impGo").disabled = true;
+    try { const r = await save("project.import", {projects: parsed}); closeDlg(); toast(`Imported ${r.imported} projects`); load(); }
+    catch (er) { $("#iErr").textContent = er.message; $("#impGo").disabled = false; }
+  };
+}
+function parseImport(text) {
+  const lines = text.split(/\r?\n/).filter((l) => l.trim());
+  const rows = lines.map((l) => (l.includes("\t") ? l.split("\t") : l.split(",")).map((c) => c.trim().replace(/^"|"$/g, "")));
+  const out = [], byTeam = {};
+  rows.forEach((c, i) => {
+    if (i === 0 && /team/i.test(c[0] || "") && /title/i.test(c[1] || "")) return; // heading row
+    const [team = "", title = "", domain = "", guide = "", reg = "", name = ""] = c;
+    if (!team && !title && !reg && !name) return;
+    const key = team ? team.toLowerCase() : "row" + i;
+    let p = byTeam[key];
+    if (!p) { p = byTeam[key] = {team_no: team, title, domain, guide, members: [], final_link: "", notes: ""}; out.push(p); }
+    if (!p.title && title) p.title = title;
+    if (!p.domain && domain) p.domain = domain;
+    if (!p.guide && guide) p.guide = guide;
+    if (reg || name) p.members.push({reg, name});
+  });
+  return out.filter((p) => p.title || p.team_no);
+}
+function downloadTemplate() {
+  const csv = "Team no,Project title,Domain,Guide,Reg no,Student name\nT01,Example project title,Machine Learning,Guide name,241FA00001,Student one\nT01,Example project title,Machine Learning,Guide name,241FA00002,Student two\n";
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = "project-import-template.csv"; a.click();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-term],[data-view],[data-act],[data-review],[data-review-close],[data-project],[data-event],[data-close],[data-madd],[data-mdel],[data-pdel],[data-pedit],[data-rvsave],[data-rev-edit],[data-goreview],[data-edit-ev],[data-cancel-ev],[data-restore],[data-stop],a");
+  if (!t) return;
+  const d = t.dataset;
+  if (t.tagName === "A" || d.stop !== undefined) return; // let links open normally
+  if (d.term) { S.term = TERMS.find((x) => x.id === d.term); S.openReview = null; history.replaceState(null, "", "#" + S.term.id); S.data = null; render(); load(); }
+  else if (d.view) { S.view = d.view; render(); }
+  else if (d.review) { S.openReview = Number(d.review) === S.openReview ? null : Number(d.review); render(); if (S.openReview) $(".panel")?.scrollIntoView({behavior: "smooth", block: "start"}); }
+  else if (d.reviewClose !== undefined) { S.openReview = null; render(); }
+  else if (d.project) projectDlg(Number(d.project));
+  else if (d.event) eventDlg(d.event);
+  else if (d.close !== undefined) closeDlg();
+  else if (d.act === "signin") signInDlg();
+  else if (d.act === "signout") { S.user = S.login = S.code = ""; ["pr_user", "pr_login", "pr_code"].forEach((k) => sessionStorage.removeItem(k)); toast("Signed out"); load(); }
+  else if (d.act === "add-project") projectForm();
+  else if (d.act === "import") importDlg();
+  else if (d.act === "template") downloadTemplate();
+  else if (d.act === "add-event") eventForm();
+  else if (d.madd !== undefined) $("#mlist").insertAdjacentHTML("beforeend", memberRows([{reg: "", name: ""}]));
+  else if (d.mdel !== undefined) t.closest(".mrow").remove();
+  else if (d.pedit) projectForm(projects().find((p) => p.id === Number(d.pedit)));
+  else if (d.pdel) {
+    const p = projects().find((x) => x.id === Number(d.pdel));
+    if (!confirm(`Delete "${p.title}" and all its review records? This cannot be undone.`)) return;
+    try { await save("project.delete", {id: p.id}); closeDlg(); toast("Project deleted"); load(); } catch (er) { toast(er.message); }
+  }
+  else if (d.rvsave) {
+    const [pid, n] = d.rvsave.split(":").map(Number), box = t.closest("[data-rv]");
+    const vals = {}; box.querySelectorAll("[data-k]").forEach((el) => vals[el.dataset.k] = el.value);
+    if (await saveReview(pid, n, vals, $("[data-rvmsg]", box))) {
+      const sc = $(".dlg-b").scrollTop; render(); projectDlg(pid); $(".dlg-b").scrollTop = sc;
+      const m = $(`[data-rv="${n}"] [data-rvmsg]`); if (m) m.textContent = "Saved ✓";
+    }
+  }
+  else if (d.revEdit) { const [pid] = d.revEdit.split(":").map(Number); projectDlg(pid); }
+  else if (d.goreview) { closeDlg(); S.view = "reviews"; S.openReview = Number(d.goreview); render(); $(".panel")?.scrollIntoView({behavior: "smooth"}); }
+  else if (d.editEv) eventForm(events().find((x) => x.id === d.editEv));
+  else if (d.cancelEv) {
+    const ev = events().find((x) => x.id === d.cancelEv);
+    if (!confirm(`Remove "${ev.title}" from the calendar?${ev.custom ? "" : " You can restore it later from the Calendar tab."}`)) return;
+    try { await save("event.cancel", {event_id: ev.id}); closeDlg(); toast("Removed"); load(); } catch (er) { toast(er.message); }
+  }
+  else if (d.restore) { try { await save("event.restore", {event_id: d.restore}); toast("Restored"); load(); } catch (er) { toast(er.message); } }
+});
+document.addEventListener("change", async (e) => {
+  const t = e.target;
+  if (t.dataset.quick) { const [pid, n] = t.dataset.quick.split(":").map(Number); if (await saveReview(pid, n, {status: t.value})) render(); }
+  if (t.id === "fg") { S.guide = t.value; render(); }
+  if (t.id === "fd") { S.domain = t.value; render(); }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "q") {
+    S.search = e.target.value; const pos = e.target.selectionStart; render();
+    const q = $("#q"); if (q) { q.focus(); q.setSelectionRange(pos, pos); }
+  }
+});
+$("#dlg").addEventListener("click", (e) => { if (e.target.id === "dlg") closeDlg(); });
+
+/* ---------- start ---------- */
+S.term = TERMS.find((t) => "#" + t.id === location.hash) || TERMS[TERMS.length - 1];
+render();
+load();
+</script>
+</body>
+</html>
